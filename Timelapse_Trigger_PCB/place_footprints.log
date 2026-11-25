@@ -1,0 +1,74 @@
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 674:Plugin executed on: 'darwin'
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 675:Plugin executed with python version: '3.9.13 (v3.9.13:6de2ca5339, May 17 2022, 11:37:23) \n[Clang 13.0.0 (clang-1300.0.29.30)]'
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 676:KiCad build version: 10.0.0
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 677:Plugin version: 5.0.0
+
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 678:Frame repr: <wx._core.Frame object at 0x13b6cd280>
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 121:getting a list of all footprints on board
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint J2 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint CN8 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint JP2 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint CN7 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint Q2 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint CN4 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint J4 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint D1 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint Q1 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint CN5 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint J5 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint JP4 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint A3 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint A0 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint R3 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint CN2 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint SW1 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint A4 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint JP3 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint J6 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint A5 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint CN1 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint R4 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint R2 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint Q3 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint CN6 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint R1 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint CN3 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint JP1 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.place_footprints 156:Footprint U1 on root level
+11-13 14:04:43 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 717:Reference footprint='CN1'
+11-13 14:04:46 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 858:Reference designator is: CN
+11-13 14:04:46 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 859:Reference number is: 1
+11-13 14:04:46 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 891:Sorted and filtered list:
+['CN1', 'CN2', 'CN3', 'CN4', 'CN5', 'CN6', 'CN7', 'CN8']
+11-13 14:04:46 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 376:wx.Colour(231, 231, 231, 255)
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 507:'20.679'
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 559:Preparing config for reference circular
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 573:Saving config file
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 575:Saved the config file
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 929:Footprints to place:
+['CN1', 'CN2', 'CN3', 'CN4', 'CN5', 'CN6', 'CN7', 'CN8']
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 359:Starting placing with circular layout
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 369:reference footprint position at: VECTOR2I(-55626000, -57912000)
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 374:rotation center at: (-55626000, -37233000.0)
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.place_footprints 506:Text of: CN1 has property "Keep upright" rotation might not look as intended
+11-13 14:06:10 com_github_MitjaNemec_PlaceFootprints.action_place_footprints 944:Placing complete

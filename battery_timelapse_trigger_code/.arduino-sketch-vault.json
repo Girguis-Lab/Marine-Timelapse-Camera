@@ -1,0 +1,77 @@
+[
+  {
+    "timestamp": "2026-11-24T20:19:52.161Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "adafruit:samd:adafruit_feather_m0",
+    "board": {
+      "name": "adafruit:samd:adafruit_feather_m0",
+      "fqbn": "adafruit:samd:adafruit_feather_m0"
+    },
+    "port": {
+      "address": "/dev/cu.usbmodem21201",
+      "protocol": "serial"
+    },
+    "changes": [],
+    "changeType": "port"
+  },
+  {
+    "timestamp": "2026-11-25T15:53:50.010Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "adafruit:samd:adafruit_feather_m0",
+    "board": {
+      "name": "adafruit:samd:adafruit_feather_m0",
+      "fqbn": "adafruit:samd:adafruit_feather_m0"
+    },
+    "port": {
+      "address": "/dev/cu.usbmodem21301",
+      "protocol": "serial"
+    },
+    "changes": [],
+    "changeType": "port"
+  },
+  {
+    "timestamp": "2026-11-25T16:13:36.228Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "adafruit:samd:adafruit_feather_m0",
+    "board": {
+      "name": "adafruit:samd:adafruit_feather_m0",
+      "fqbn": "adafruit:samd:adafruit_feather_m0"
+    },
+    "port": {
+      "address": "/dev/cu.usbmodem21301",
+      "protocol": "serial"
+    },
+    "changes": [],
+    "changeType": "port"
+  },
+  {
+    "timestamp": "2026-11-25T17:53:03.946Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "adafruit:samd:adafruit_feather_m0",
+    "board": {
+      "name": "adafruit:samd:adafruit_feather_m0",
+      "fqbn": "adafruit:samd:adafruit_feather_m0"
+    },
+    "port": {
+      "address": "/dev/cu.usbmodem21301",
+      "protocol": "serial"
+    },
+    "changes": [],
+    "changeType": "port"
+  },
+  {
+    "timestamp": "2026-11-25T17:58:34.824Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "adafruit:samd:adafruit_feather_m0",
+    "board": {
+      "name": "adafruit:samd:adafruit_feather_m0",
+      "fqbn": "adafruit:samd:adafruit_feather_m0"
+    },
+    "port": {
+      "address": "/dev/cu.usbmodem21301",
+      "protocol": "serial"
+    },
+    "changes": [],
+    "changeType": "port"
+  }
+]

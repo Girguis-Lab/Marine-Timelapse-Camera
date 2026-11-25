@@ -1,0 +1,67 @@
+https://www.amazon.com/Signals-Serial-Rectang-Sockets-TTL-232R-3V3/dp/B08PW7HHCD
+https://www.digikey.com/en/products/detail/ftdi-future-technology-devices-international-ltd/TTL-232R-3V3/1836393
+
+https://www.adafruit.com/product/3814
+
+Male and female JST PH 2.0 (WATCH POLARITY COMPARED TO BATTERIES, CAN BE SWAPPED)
+
+https://www.amazon.com/Balance-Extension-Battery-Charging-Silicone/dp/B08D756HHP
+
+M2x16mm screws + m2 nuts
+
+
+
+
+Write a new single-file Arduino program for the Adafruit Feather M0 Adalogger board for a long-term timelapse camera trigger.
+
+The overall design has the following electrical components:
+- 3.7v nominal Li-ion battery pack.
+- Action camera with a wire connected to the shutter button (triggers when pulled to ground for a short time)
+- Adafruit Feather M0 Adalogger which includes a standard 32.768 kHz external timing crystal and an SD-card reader accessible via SPI with an ExFat SD Card inserted.
+- Adafruit Power Boost 1000C Li-Ion to 5V boost converter 
+
+connections:
+Battery pack is wired to JST-Ph battery input connector on the Feather Adalogger.
+Adalogger GND and BAT breakout pins connected to the corresponding pins on the Power Boost 1000C. Adalogger Pin 10 is connected to the camera shutter button. Adalogger Pin 12 is connected to the EN pin on the Power Boost 1000C.
+
+
+/Users/ky/Documents/Arduino/libraries/
+/Users/ky/Library/Arduino15
+
+The program should do the following:
+ - Signal w led on boot.
+ - Initialize the software realtime clock from the compile date and time.
+ - Open the SD card and create a CSV log file (with header) if not already present.
+ - Start a loop with the following:
+   - Enable the 5V Power Boost converter (EN Pin LOW->Floating)
+   - Wait a delay
+   - Trigger a camera shot by pulling the Shutter Pin Low for a short interval
+   - Append a line to the CSV log file with the current software RTC time for this shot as a unix timestamp.
+   - Close the SD card file and connection.
+   - Wait a delay
+   - Disable the 5V Power Boost converter EN Pin LOW
+   - Enter deep sleep mode on the Feather Samd21 MCU for a set period (on the order of minutes) using the external timing crystal for accuracy.
+   - [Repeat Loop]
+
+Libraries:
+SdFat (by Bill Greiman)
+RTCZero (by Arduino)
+EEPROM (by Arduino) - Use get and put.
+
+Notes:
+- Include defined constants such as pinouts, delay/sleep time intervals, enable/disable SD card functions and SD card file names. These constants should be at the top of the file to be used throughout.
+
+- Suggest libraries that may be relevant and allow for reduced code complexity 
+- Code should be concise. Favor Code that is easily readable without comments due to its simplicity.  Write short comments that explain the why of functions and notable code blocks. 
+- Avoid unnecessary abstractions other than simple ones to keep code DRY. Prefer functions already provided by libraries or standard Arduino functions.
+- Use the built-in LED light to signal status (flash and pulse are functions):
+ - Flash three times on boot.
+ - Long-Pulse the light when errors occur.
+ - Flash once when SD card file is open.
+ - Flash once when waking from sleep
+ - Flash once when taking a photo.
+- Add a macro for debug log messages that can be compiled out with a simple flag, so the serial port never needs to be initialized in final deployment.
+- Add a simple class for controlling the En and Shutter pins such that they are only ever in Active LOW (GND) state or high impedance input state (FLOATING), as these pins may have voltages above 3.3v which could damage the feather m0 if driven active HIGH. Note that this class may be later changed to work with a voltage-tolerant open-drain MOSFET circuit if the bare MCU has unexpected behavior.
+ - To avoid the software RTC clock resetting to the compile time on an unexpected reboot: at boot read the console time from EEPROM at address 0, check if it matches the compile time values and, if not, the code must have just been compiled & uploaded so only then set the software RTC to the compile time date & time and write the new compile time to the EEPROM as a unix timestamp.
+
+

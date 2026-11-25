@@ -1,0 +1,6 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "lcsc_footprints") (type "KiCad") (uri "${KIPRJMOD}/libs/lcsc/footprints.pretty") (options "") (descr "LCSC Manager imported footprints"))
+	(lib (name "digikey_footprints") (type "KiCad") (uri "${KIPRJMOD}/libs/digikey/footprints.pretty") (options "") (descr ""))
+	(lib (name "project_custom_footprints") (type "KiCad") (uri "${KIPRJMOD}/libs/project_custom_components/footprints.pretty") (options "") (descr ""))
+)

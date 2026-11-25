@@ -1,0 +1,191 @@
+(footprint "Wire_Jumper_Open_Pitch2.0mm_Drill1.0mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "wire loop as test point, pitch 2.0mm, hole diameter 0.7mm, wire diameter 0.5mm")
+	(tags "test point wire loop")
+	(property "Reference" "JP5"
+		(at 1.1 1.7 0)
+		(layer "F.SilkS")
+		(uuid "520ab032-bba3-48dd-b4be-8ab734c7b8b2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Jumper_2_Bridged"
+		(at 1 -1.7 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fe68f793-035f-46e5-baf3-a1a70745ca7b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9e0358cb-911b-481b-857d-0df9f1f0a6d9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4d4eaae9-0739-4dcd-9eb6-6b0201e7f696")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property ki_fp_filters "Jumper* TestPoint*2Pads* TestPoint*Bridge*")
+	(sheetname "/")
+	(sheetfile "Timelapse_Trigger_PCB.kicad_sch")
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.9 -0.9)
+		(end -0.9 0.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "98b25d02-ef49-4bd5-bb63-6b38ed466000")
+	)
+	(fp_line
+		(start -0.9 0.9)
+		(end 2.9 0.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "355a29c2-fd74-4af8-9ea9-cb52ca4ab500")
+	)
+	(fp_line
+		(start 2.9 -0.9)
+		(end -0.9 -0.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "321bbd57-3e52-471a-8833-514eb7169791")
+	)
+	(fp_line
+		(start 2.9 0.9)
+		(end 2.9 -0.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7e467f20-2dc5-4f50-808d-2cf6e4568903")
+	)
+	(fp_line
+		(start -1.2 1.2)
+		(end -1.2 -1.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a1d7c3e2-683e-4ad5-aa5a-84d926a4ca2e")
+	)
+	(fp_line
+		(start -1.2 1.2)
+		(end 3.2 1.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4aac391b-22fd-43a0-981e-21d237e24c90")
+	)
+	(fp_line
+		(start 3.2 -1.2)
+		(end -1.2 -1.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f7de38a6-8e37-4c8c-ad5e-b51364ce39fa")
+	)
+	(fp_line
+		(start 3.2 -1.2)
+		(end 3.2 1.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bc9d5b26-32a3-4ddb-890d-687d0aba8ca9")
+	)
+	(fp_line
+		(start 2 0)
+		(end 0 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d2fec419-bdf1-42e5-8186-b41dee45311a")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 1.1 -1.75 0)
+		(layer "F.Fab")
+		(uuid "c3d27145-38f5-44db-a227-185d7aafd7c3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "81d749cf-ebc9-4b59-9665-d2b3b9004810")
+	)
+	(pad "2" thru_hole circle
+		(at 2 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ff51aa31-ba95-444f-a824-b5c2a49c5064")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Bridge_Pitch2.0mm_Drill0.7mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
