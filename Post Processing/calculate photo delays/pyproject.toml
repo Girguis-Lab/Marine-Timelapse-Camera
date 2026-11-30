@@ -1,0 +1,26 @@
+[project]
+name = "calculate-photo-delays"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Kyle Worcester-Moore", email = "16263357+KW-M@users.noreply.github.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "exifmodern",
+    "holoviews>=1.23.2",
+    "hvplot>=0.13.0",
+    "jupyter-bokeh>=4.1.0",
+    "pandas>=3.1.1",
+]
+
+[project.scripts]
+calculate-photo-delays = "calculate_photo_delays:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+exifmodern = { git = "https://github.com/mattsta/exifmodern" }

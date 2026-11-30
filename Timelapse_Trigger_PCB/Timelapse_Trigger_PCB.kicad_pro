@@ -650,7 +650,7 @@
         "uuid": "d9414d2d-7abd-4af0-acdc-a6bf7ff62d7b"
       }
     ],
-    "used_designators": "#PWR24,CN4-5,SW2",
+    "used_designators": "R9,#PWR24,CN4-5,SW2",
     "variants": []
   },
   "sheets": [

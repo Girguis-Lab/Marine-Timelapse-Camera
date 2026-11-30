@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-11-24T20:19:52.161Z",
+    "timestamp": "2026-11-27T22:16:28.584Z",
     "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
     "fqbn": "adafruit:samd:adafruit_feather_m0",
     "board": {
@@ -8,14 +8,14 @@
       "fqbn": "adafruit:samd:adafruit_feather_m0"
     },
     "port": {
-      "address": "/dev/cu.usbmodem21201",
+      "address": "/dev/cu.usbmodem2023301",
       "protocol": "serial"
     },
     "changes": [],
     "changeType": "port"
   },
   {
-    "timestamp": "2026-11-25T15:53:50.010Z",
+    "timestamp": "2026-11-28T00:49:36.525Z",
     "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
     "fqbn": "adafruit:samd:adafruit_feather_m0",
     "board": {
@@ -23,14 +23,14 @@
       "fqbn": "adafruit:samd:adafruit_feather_m0"
     },
     "port": {
-      "address": "/dev/cu.usbmodem21301",
+      "address": "/dev/cu.usbmodem2023201",
       "protocol": "serial"
     },
     "changes": [],
     "changeType": "port"
   },
   {
-    "timestamp": "2026-11-25T16:13:36.228Z",
+    "timestamp": "2026-11-28T00:55:48.391Z",
     "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
     "fqbn": "adafruit:samd:adafruit_feather_m0",
     "board": {
@@ -38,14 +38,14 @@
       "fqbn": "adafruit:samd:adafruit_feather_m0"
     },
     "port": {
-      "address": "/dev/cu.usbmodem21301",
+      "address": "/dev/cu.usbmodem0779F8B730652",
       "protocol": "serial"
     },
     "changes": [],
     "changeType": "port"
   },
   {
-    "timestamp": "2026-11-25T17:53:03.946Z",
+    "timestamp": "2026-11-28T00:58:32.014Z",
     "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
     "fqbn": "adafruit:samd:adafruit_feather_m0",
     "board": {
@@ -53,25 +53,147 @@
       "fqbn": "adafruit:samd:adafruit_feather_m0"
     },
     "port": {
-      "address": "/dev/cu.usbmodem21301",
+      "address": "/dev/cu.usbmodem2023301",
       "protocol": "serial"
     },
     "changes": [],
     "changeType": "port"
   },
   {
-    "timestamp": "2026-11-25T17:58:34.824Z",
+    "timestamp": "2026-11-28T17:52:23.962Z",
     "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
     "fqbn": "adafruit:samd:adafruit_feather_m0",
     "board": {
       "name": "adafruit:samd:adafruit_feather_m0",
       "fqbn": "adafruit:samd:adafruit_feather_m0"
     },
+    "changes": [
+      {
+        "option": "usbstack",
+        "label": "USB Stack",
+        "previousValue": "arduino",
+        "newValue": "tinyusb",
+        "previousLabel": "Arduino",
+        "newLabel": "TinyUSB"
+      }
+    ],
+    "changeType": "board"
+  },
+  {
+    "timestamp": "2026-11-28T18:11:26.724Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "adafruit:samd:adafruit_feather_m0",
+    "board": {
+      "name": "adafruit:samd:adafruit_feather_m0",
+      "fqbn": "adafruit:samd:adafruit_feather_m0"
+    },
+    "changes": [
+      {
+        "option": "usbstack",
+        "label": "USB Stack",
+        "previousValue": "tinyusb",
+        "newValue": "arduino",
+        "previousLabel": "TinyUSB",
+        "newLabel": "Arduino"
+      }
+    ],
+    "changeType": "board"
+  },
+  {
+    "timestamp": "2026-11-28T19:00:16.676Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "adafruit:samd:adafruit_feather_m0",
+    "board": {
+      "name": "adafruit:samd:adafruit_feather_m0",
+      "fqbn": "adafruit:samd:adafruit_feather_m0"
+    },
+    "changes": [
+      {
+        "option": "usbstack",
+        "label": "USB Stack",
+        "previousValue": "arduino",
+        "newValue": "tinyusb",
+        "previousLabel": "Arduino",
+        "newLabel": "TinyUSB"
+      }
+    ],
+    "changeType": "board"
+  },
+  {
+    "timestamp": "2026-11-29T17:08:23.566Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "SiliconLabs:silabs:xiao_mg24",
+    "board": {
+      "name": "SiliconLabs:silabs:xiao_mg24",
+      "fqbn": "SiliconLabs:silabs:xiao_mg24"
+    },
+    "changes": [],
+    "changeType": "fqbn"
+  },
+  {
+    "timestamp": "2026-11-29T17:08:23.616Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "SiliconLabs:silabs:xiao_mg24",
+    "board": {
+      "name": "SiliconLabs:silabs:xiao_mg24",
+      "fqbn": "SiliconLabs:silabs:xiao_mg24"
+    },
+    "changes": [
+      {
+        "option": "FQBN",
+        "label": "Board Selection",
+        "previousValue": "adafruit:samd:adafruit_feather_m0",
+        "newValue": "SiliconLabs:silabs:xiao_mg24",
+        "previousLabel": "Previous board",
+        "newLabel": "New board"
+      }
+    ],
+    "changeType": "board"
+  },
+  {
+    "timestamp": "2026-11-29T17:08:23.626Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "SiliconLabs:silabs:xiao_mg24",
+    "board": {
+      "name": "SiliconLabs:silabs:xiao_mg24",
+      "fqbn": "SiliconLabs:silabs:xiao_mg24"
+    },
     "port": {
-      "address": "/dev/cu.usbmodem21301",
+      "address": "/dev/cu.usbmodemC90C02493",
       "protocol": "serial"
     },
     "changes": [],
     "changeType": "port"
+  },
+  {
+    "timestamp": "2026-11-30T13:59:48.953Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "adafruit:samd:adafruit_feather_m0",
+    "board": {
+      "name": "adafruit:samd:adafruit_feather_m0",
+      "fqbn": "adafruit:samd:adafruit_feather_m0"
+    },
+    "changes": [],
+    "changeType": "fqbn"
+  },
+  {
+    "timestamp": "2026-11-30T13:59:48.998Z",
+    "sketchPath": "/Users/ky/Documents/Girguis Lab/Timelapse Camera/battery_timelapse_trigger_code",
+    "fqbn": "adafruit:samd:adafruit_feather_m0",
+    "board": {
+      "name": "adafruit:samd:adafruit_feather_m0",
+      "fqbn": "adafruit:samd:adafruit_feather_m0"
+    },
+    "changes": [
+      {
+        "option": "FQBN",
+        "label": "Board Selection",
+        "previousValue": "SiliconLabs:silabs:xiao_mg24",
+        "newValue": "adafruit:samd:adafruit_feather_m0",
+        "previousLabel": "Previous board",
+        "newLabel": "New board"
+      }
+    ],
+    "changeType": "board"
   }
 ]
