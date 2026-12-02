@@ -76,6 +76,11 @@ static_assert(CAMERA_SHUTTER_PULSE_ON_TIME < CAMERA_SHUTTER_PULSE_OFF_TIME,
 static_assert(POWERBOOST_TURN_OFF_PULSE_END_TIME == TOTAL_CAPTURE_SEQUENCE_DURATION,
               "Capture sequence timing constants disagree");
 
+// Battery budget from Timelapse Longevity Calculator.md and Build Guide.md.
+constexpr double CAPTURE_CURRENT_AMPS = 1.685;
+constexpr double STANDBY_CURRENT_AMPS = 0.055;
+constexpr double BATTERY_CAPACITY_AMP_HOURS = 3 * (4.4 + 4.4 + 6.6);
+
 // ------------------------------
 // Configuration and storage
 // ------------------------------
@@ -91,8 +96,6 @@ constexpr uint32_t MAX_CAPTURE_RECORDS =
 
 constexpr uint32_t EMPTY_CAPTURE_RECORD = 0xFFFFFFFFUL;
 
-// The RTC's Unix epoch begins at 2000-01-01 for this sketch.
-constexpr uint32_t RTC_EPOCH_BASE = 946684800UL;
 constexpr uint32_t MIN_CAPTURE_INTERVAL_SECONDS =
   (TOTAL_CAPTURE_SEQUENCE_DURATION + 999UL) / 1000UL;
 constexpr uint32_t MAX_CAPTURE_INTERVAL_SECONDS = 86400UL;

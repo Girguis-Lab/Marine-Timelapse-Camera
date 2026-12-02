@@ -29,23 +29,22 @@ void releaseCameraShutterButton() {
   digitalWrite(PIN_CAMERA_SHUTTER, LOW);
 }
 
-void flashlightOn() {
-  digitalWrite(PIN_FLASHLIGHT, HIGH);
+// Simulate the short power-on or long power-off button press for the CLI.
+void setCameraPower(bool on) {
+  pressPowerboostButton();
+  delay(on ? POWERBOOST_POWER_ON_PULSE_DURATION : POWERBOOST_POWER_OFF_PULSE_DURATION);
+  releasePowerboostButton();
 }
 
-void flashlightOff() {
-  digitalWrite(PIN_FLASHLIGHT, LOW);
+// Drive the flashlight output for automatic captures and manual commands.
+void setFlashlightPower(bool on) {
+  digitalWrite(PIN_FLASHLIGHT, on ? HIGH : LOW);
 }
 
-/**
- * Run one capture sequence.
- *
- * captureTimestamp is filled in at the scheduled photo-event point. The
- * timestamp is saved later, after the timing-critical sequence has finished.
- */
-uint32_t takePhoto() {
+// Run the camera sequence and return whether the shutter was triggered.
+// Record the local timestamp at the scheduled event, before powering down.
+bool takePhoto(uint32_t& localCaptureTimestamp) {
   const uint32_t sequenceStartMs = millis();
-  uint32_t captureTimestamp = 0;
 
   DEBUG_LOG_LN("CAPTURE_START");
   delayUntil(sequenceStartMs + POWERBOOST_TURN_ON_PULSE_START_TIME);
@@ -59,74 +58,58 @@ uint32_t takePhoto() {
   pressPowerboostButton();
   DEBUG_LOG_LN("CAMERA POWERED ON - STARTING POWEROFF LONG PRESS");
 
-  #if INCLUDE_FLASHLIGHT
+#if INCLUDE_FLASHLIGHT
   delayUntil(sequenceStartMs + FLASHLIGHT_ON_TIME);
-  flashlightOn();
-  DEBUG_LOG_LN("FLASHLIGHT ON");
+  if (isInDailyCaptureWindow(localTimestampNow())) {
+    setFlashlightPower(true);
+    DEBUG_LOG_LN("FLASHLIGHT ON");
+  }
 #endif
 
   delayUntil(sequenceStartMs + CAMERA_SHUTTER_PULSE_ON_TIME);
-  pressCameraShutterButton();
-  DEBUG_LOG_LN("PHOTO");
+  const bool captured = isInDailyCaptureWindow(localTimestampNow());
+  if (captured) {
+    pressCameraShutterButton();
+    DEBUG_LOG_LN("PHOTO");
 
-  delayUntil(sequenceStartMs + CAMERA_PHOTO_EVENT_TIMEPOINT);
-  captureTimestamp = unixTimestampNow();
-  flashLed();
+    delayUntil(sequenceStartMs + CAMERA_PHOTO_EVENT_TIMEPOINT);
+    localCaptureTimestamp = localTimestampNow();
+    flashLed();
 
-  delayUntil(sequenceStartMs + CAMERA_SHUTTER_PULSE_OFF_TIME);
-  releaseCameraShutterButton();
-  DEBUG_LOG_LN("PHOTO_TAKEN");
+    delayUntil(sequenceStartMs + CAMERA_SHUTTER_PULSE_OFF_TIME);
+    releaseCameraShutterButton();
+    DEBUG_LOG_LN("PHOTO_TAKEN");
+  }
 
-  #if INCLUDE_FLASHLIGHT
+#if INCLUDE_FLASHLIGHT
   delayUntil(sequenceStartMs + FLASHLIGHT_OFF_TIME);
   DEBUG_LOG_LN("FLASHLIGHT OFF");
-  flashlightOff();
-  #endif
+  setFlashlightPower(false);
+#endif
 
   delayUntil(sequenceStartMs + POWERBOOST_TURN_OFF_PULSE_END_TIME);
   releasePowerboostButton();
   DEBUG_LOG_LN("CAMERA OFF");
   
-  return captureTimestamp;
+  return captured;
 }
 
 // ------------------------------
 // Sleep scheduling
 // ------------------------------
 
-void onWakeFromSleep() {
-  // RTCZero calls this from the alarm interrupt after waking up. 
-  // The main code resumes after this function returns, so nothing needs to be here.
-}
-
-void sleepUntilNextCapture(uint32_t previousCaptureStartEpoch) {
-  uint32_t alarmEpoch =
-    previousCaptureStartEpoch + config.captureIntervalSeconds;
-
-  const uint32_t nowEpoch = unixTimestampNow();
-
-  // The capture sequence and flash commit can overrun the intended start time.
-  // Never program an alarm for a time that has already passed.
-  if (static_cast<int32_t>(alarmEpoch - nowEpoch) <= 0) {
-    DEBUG_LOG_LN(F("SKIPPING SLEEP - DELAY ALREADY PASSED."));
+// Sleep until a local RTC deadline, unless it has already passed.
+void sleepUntil(uint32_t localDeadline) {
+  const uint32_t localNow = localTimestampNow();
+  if (localDeadline <= localNow) {
     return;
   }
 
+  const uint32_t sleepSeconds = localDeadline - localNow;
   DEBUG_LOG(F("SLEEPING FOR "));
-  DEBUG_LOG(alarmEpoch - nowEpoch);
-  DEBUG_LOG(F(" SECONDS UNTIL "));
-  DEBUG_LOG(alarmEpoch);
-  DEBUG_LOG(F(" | NOW = "));
-  DEBUG_LOG_LN(nowEpoch);
-
-  LowPower.sleep((alarmEpoch - nowEpoch)*1000);
-  // rtc.standbyMode(); // Standbuy mode is the same as sleep but lacks some important steps: https://github.com/arduino-libraries/RTCZero/issues/68
-
-
-  // rtc.disableAlarm();
-  // rtc.detachInterrupt();
-
-  // delay(alarmEpoch - nowEpoch);
+  DEBUG_LOG(sleepSeconds);
+  DEBUG_LOG_LN(F(" SECONDS"));
+  LowPower.sleep(sleepSeconds * 1000UL);
 }
 
 
@@ -156,7 +139,7 @@ void setup() {
   begin_lazy_serial();
   delay(10000);
 
-
+  beginClock();
   DEBUG_LOG_LN(F("Timelapse clock ready"));
 
   initializeConfig();
@@ -191,9 +174,25 @@ void loop() {
 
   DEBUG_LOG_LN(F("WAKE..."));
 
-  const uint32_t captureStartEpoch = unixTimestampNow();
-  uint32_t captureTimestamp = takePhoto();
-  appendCaptureTimestamp(captureTimestamp);
-  if(usb_is_connected() && !ignore_usb_serial_connection) return; // escape hatch;
-  sleepUntilNextCapture(captureStartEpoch);
+  const uint32_t captureStart = localTimestampNow();
+  if (!isInDailyCaptureWindow(captureStart)) {
+    sleepUntil(nextCaptureWindowStart(captureStart));
+    return;
+  }
+
+  uint32_t localCaptureTimestamp;
+  if (takePhoto(localCaptureTimestamp)) {
+    appendCaptureTimestamp(localToUtcTimestamp(localCaptureTimestamp, config.timezoneOffset));
+  }
+  if (usb_is_connected() && !ignore_usb_serial_connection) {
+    return;
+  }
+
+  const uint32_t localNow = localTimestampNow();
+  const uint32_t nextCapture = captureStart + config.captureIntervalSeconds;
+  if (!isInDailyCaptureWindow(localNow) || !isInDailyCaptureWindow(nextCapture)) {
+    sleepUntil(nextCaptureWindowStart(localNow));
+  } else {
+    sleepUntil(nextCapture);
+  }
 }

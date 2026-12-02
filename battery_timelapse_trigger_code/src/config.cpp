@@ -76,7 +76,7 @@ void findNextCaptureIndex() {
   }
 }
 
-void appendCaptureTimestamp(uint32_t timestamp) {
+void appendCaptureTimestamp(uint32_t utcTimestamp) {
   if (!config.saveCapureTimestamps) {
     return;
   }
@@ -89,10 +89,21 @@ void appendCaptureTimestamp(uint32_t timestamp) {
   const uint32_t address =
     CAPTURE_STORAGE_START + nextCaptureIndex * sizeof(uint32_t);
 
-  eepromWriteObject(address, timestamp);
+  eepromWriteObject(address, utcTimestamp);
   EEPROM.commit();
 
   ++nextCaptureIndex;
+}
+
+// Read one saved UTC timestamp without exposing the EEPROM layout to callers.
+bool readCaptureTimestamp(uint32_t index, uint32_t& timestamp) {
+  if (index >= nextCaptureIndex) {
+    return false;
+  }
+
+  const uint32_t address = CAPTURE_STORAGE_START + index * sizeof(uint32_t);
+  eepromReadObject(address, timestamp);
+  return true;
 }
 
 // ------------------------------
@@ -128,6 +139,13 @@ void initializeConfig() {
 
     DEBUG_LOG_LN(F("!WARN: Flash storage reset to default values"));
   } else {
+    // Preserve the all-day behavior of the old default without resetting config.
+    if (config.dailyCaptureWindowStart == 0 &&
+        config.dailyCaptureWindowEnd == 9999999UL) {
+      config.dailyCaptureWindowEnd = 0;
+      saveConfig();
+    }
+
     flashLed();
     DEBUG_LOG(F("Valid config found - Config version "));
     DEBUG_LOG_LN(config.version);

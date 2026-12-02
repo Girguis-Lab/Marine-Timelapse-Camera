@@ -1,38 +1,25 @@
 #pragma once
+
 #include <Arduino.h>
 #include <RTCZero.h>
 #include <Stamp.h>
 
-// ------------------------------
-// Global Variables
-// ------------------------------
+constexpr uint32_t SECONDS_PER_DAY = 24UL * 60 * 60;
 
 extern RTCZero rtc;
 
-// ------------------------------
-// RTC Functions
-// ------------------------------
-
 void beginClock();
-void setClock();
-uint32_t unixTimestampNow();
-// time_t dateTimeNow();
+uint32_t localTimestampNow();
+uint32_t localToUtcTimestamp(uint32_t localTimestamp, int32_t offsetMinutes);
+uint32_t utcToLocalTimestamp(uint32_t utcTimestamp, int32_t offsetMinutes);
 
+bool setClockFromLocalTime(const char* time, const char* date);
+bool parseTimeOfDay(const char* time, uint32_t& seconds);
+bool parseTimezoneOffset(const char* timezone, int32_t& offsetMinutes);
+void printTimeOfDayFromSeconds(uint32_t seconds);
+void printTimezoneOffset(int32_t offsetMinutes);
+void printDateTime(uint32_t timestamp);
 
-// ------------------------------
-// Time and date conversion
-// ------------------------------
-
-void printTimeOfDayFromSeconds(long offsetSeconds);
-
-// Accepts H:MM, HH:MM, H:MM:SS, or HH:MM:SS.
-// Returns -1 after printing an error if the input is invalid.
-unsigned long timeOfDayToElapsedSeconds(String timeStr);
-
-// Prints a signed timezone offset in ±H:MM format.
-void printTimezoneOffset(long offsetMinutes);
-
-
-// Accepts a signed numeric timezone such as +5:30, +0:00, or -2:00.
-// Returns LONG_MIN after printing an error if the input is invalid.
-long numericTimezoneToMinutesOffset(String timezone);
+bool isInDailyCaptureWindow(uint32_t localTimestamp);
+uint32_t dailyCaptureWindowDurationSeconds();
+uint32_t nextCaptureWindowStart(uint32_t localTimestamp);

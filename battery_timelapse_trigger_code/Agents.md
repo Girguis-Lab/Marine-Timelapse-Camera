@@ -16,7 +16,7 @@ All functions are controlled by digital output pins specified in the source code
 - Stamp - Timestamp library by AlexGyver (https://github.com/GyverLibs/Stamp)
   - Should be preferred for timestamp conversions over custom implementation where possible
 - RTCZero
-  - Keeps global time - and returns it as unix timestamp (since 1970, despite storing it internally since 2000) - set by a user serial command after startup.
+  - Keeps local time and exposes Unix timestamps in seconds since 1970, while using a year-2000 epoch internally. Use the serial CLI to set the clock after startup.
 - ArduinoLowPower
   - Used to sleep the Feather between capture cycles - more reliable than RTCZero suspend().
 - FlashStorage_SAMD 
@@ -24,24 +24,43 @@ All functions are controlled by digital output pins specified in the source code
 - LazySerial
   - A modified version that provides the user serial CLI.
 
-### Tasks:
+### Clock and timezone
 
-- Update saved EEPROM timestamps to use uint32_t absolute unix timestamps based on the RTCZero clock instead of delta times - apply the config.timezone_offset_minutes to get UTC time to be saved to the emulated EEPROM.
-- Write wrapper functions in the src/clock.cpp and src/clock.h files:
-  - For Converting between RTCZero timestamps and stamp.h Datime structs.
-  - Use Stamp.h functions to set the RTCZero clock (set as local time) given strings as "HH:MM:SS" and optional "yyy-MM-DD" as args.
-  - To check if the RTCZero is within the daily capture window (from config)
-  - To calculate when the start of the next daily capture window is.
-- Update the capture loop to only take photos during the daily capture windows and if outside that window, sleep until the start of the next capture window instead of sleeping the normal interval delay.
-- Add the following new user serial commands following the format found in  user_cli_interface.h
-  - camera <on/off> - Debug to turn the camera on manually
-  - light <on/off> - Debug to turn the flashlight on manually
-  - set_time <local time HH:MM:SS> <(optional) local date yyyy-MM-DD> <(optional) timezone +05:30> - Set the RTCZero clock to local time and update the timezone in the config
-  - set_capture_interval <seconds> - Set the interval between photos (Save in config)
-  - set_capture_daily_window <Start HH:MM:SS> <End HH:MM:SS>  - set
-  - export_image_timestamps <(optional) bool: use_utc_time>  - print all saved capture timestamps to serial as single column CSV, converted back to local time if parameter use_utc_time is absent or false.
-  - clear_image_timestamps - clear the saved capture timestamps from emulated EEPROM
-  - estimate_runtime <capture interval in seconds> - placeholder that will estimate how long and the number of captures that a certain interval will provide on the built-in battery.
+Keep RTCZero set to local time and use its Unix-epoch API with Stamp `Datime` for calendar conversions. Local dates start on January 1, 2001 so a positive timezone offset cannot push UTC into 1999, which Stamp's Unix timestamp conversion does not support. Convert the configured offset from minutes to seconds before applying it to a timestamp.
+
+Subtract the offset from local time to get UTC. For example, `12:00:00` at `+05:30` is stored as the Unix timestamp for `06:30:00 UTC` that day. Add the configured offset to the stored UTC time when displaying local time in the CSV.
+
+### Daily capture window
+
+Use local time and compare at second precision. The start is inclusive and the end is exclusive.
+
+- When both times are `00:00:00`, allow captures all day.
+- When the start is before the end, the window opens and closes on the same day.
+- When the end is before the start, the window opens at the start time and closes at the end time the following day.
+
+### Tasks
+
+- Save capture times in emulated EEPROM as absolute `uint32_t` Unix timestamps in UTC. Assume the operator runs `clear_image_timestamps` before using the new firmware with EEPROM that contains old delta timestamps. No migration is needed.
+- Add helpers in `src/clock.cpp` and `src/clock.h` to convert between RTCZero timestamps and Stamp `Datime` objects, set the local RTCZero clock from serial input using Stamp where possible, check whether the current local time is in the daily capture window, and find the start of the next window.
+- Update the capture loop to take photos only during the daily capture window. Use the normal capture interval inside the window. Outside the window, sleep until the next window opens.
+
+### Serial commands
+
+Follow the command format in `src/user_cli_interface.h`.
+
+- `camera <on|off>` and `light <on|off>` manually control the camera and flashlight for debugging.
+- `show_time` prints the current local and UTC date and time, both Unix timestamps in seconds, and the configured timezone offset. Use `show_config` to view saved configuration.
+- `set_clock <HH:MM:SS> [yyyy-MM-DD] [+HH:MM|-HH:MM]` sets RTCZero to local time and updates the configured offset when one is supplied. Explicit dates must be in 2001–2063. With only a time, use January 1, 2001. Parse arguments by position. If the second argument is an offset, date parsing must fail and the command must print an error. `set_time` is an alias.
+- `set_interval <seconds>` saves the interval between photos in the configuration.
+- `set_capture_daily_window <start HH:MM:SS> <stop HH:MM:SS>` saves the daily capture window in local time. Use `00:00:00 00:00:00` for all-day capture.
+- `export_image_timestamps [use_utc_time]` prints saved capture timestamps to serial as a single-column CSV. Print local time when `use_utc_time` is omitted or false. Print stored UTC time when it is true.
+- `clear_image_timestamps` clears saved capture timestamps from emulated EEPROM.
+- `estimate_runtime <capture interval in seconds>` estimates battery runtime and photo count using the configured daily window and the compiled capture sequence duration. It uses 1.685 A during a capture sequence, 0.055 A in standby, and 46.2 Ah of nominal battery capacity.
 
 **Agent Notes**
-Review code in .ino files and /src for conventions. Only read source code in /library or Arduino global Libraries when checking specific library functions and first pause to check with the user for the correct library source code location. Prefer simple code that is easy to read and concise. Add short documentation / explanatory comments above new functions. For any significant implementation decision with trade-offs in simplicity, edge case handling, or other gotchas, ask the user to decide first before continuing edits. 
+
+Review the `.ino` and `src/` files for conventions. When checking a specific library function, confirm the correct library source location with the user before reading the library source.
+
+Use straightforward control flow and names that make time units and the local or UTC basis clear. Give parsing, validation, and conversion distinct steps when that makes the code easier to follow. Extract shared helpers when they express a common rule or simplify their callers. Keep short, obvious logic inline when extracting it would add indirection or spread one workflow across several functions. Add a short explanatory comment above each new function.
+
+For any significant implementation decision with trade-offs in simplicity, edge case handling, or other gotchas, ask the user to decide first before continuing edits.
